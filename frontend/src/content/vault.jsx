@@ -53,9 +53,9 @@ const PROJECTS = [
 
 // Placeholders: replace with your real certificates
 const CERTIFICATES = [
-  { name: "Certificate One", meta: "Issuer · 2025", art: PEACH, href: "#certificates" },
-  { name: "Certificate Two", meta: "Issuer · 2025", href: "#certificates" },
-  { name: "Certificate Three", meta: "Issuer · 2026", art: INK_ORANGE, href: "#certificates" },
+  { name: "Hackathon Winner", meta: "Issuer · 2025", art: PEACH, href: "#certificates" },
+  { name: "AI/ML", meta: "Issuer · 2025", href: "#certificates" },
+  { name: "MERN", meta: "Issuer · 2026", art: INK_ORANGE, href: "#certificates" },
 ]
 
 export default function PortfolioFolders() {
