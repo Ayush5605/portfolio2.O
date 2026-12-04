@@ -1,6 +1,7 @@
 // Paper plane letter form. Needs the Caveat and Geist Mono fonts (see Footer.jsx).
 "use client";
 import * as React from "react";
+import axios from "axios";
 /* ── watermark ─────────────────────────────────────────────────────────── */
 const MOUSE_PX = [".2222......2222.", "224422....224422", "244442....244442", "2244223333224422", ".22233333333222.", "..333333333333..", ".33305333305333.", ".33300333300333.", "1133333443333311", ".33333333333333.", "1133331331333311", "..333331133333..", "...3333333333..."];
 const MOUSE_COL = ["#141320", "#8e88a8", "#cfcbe3", "#ecebf7", "#ff8cc0", "#ffffff"];
@@ -9,6 +10,31 @@ function MouseLogo({ size = 18 }) {
       {MOUSE_PX.flatMap((row, y) => row.split("").map((c, x) => (c === "." ? null : <rect key={x + "-" + y} x={x} y={y} width="1.02" height="1.02" fill={MOUSE_COL[+c]}/>)))}
     </svg>);
 }
+
+
+const handleSubmit = async (data) => {
+  try {
+    const response = await axios.post(
+      "http://localhost:8080/send",
+      {
+        recipient: data.email,
+        subject: `Portfolio Contact: ${data.name}`,
+        msgBody: `Name: ${data.name}
+Email: ${data.email}
+
+Message:
+${data.message}`
+      }
+    );
+
+    console.log("Email sent:", response.data);
+    return response.data;
+
+  } catch (error) {
+    console.error("Email error:", error.response?.data || error.message);
+    throw error;
+  }
+};
 function Watermark({ href }) {
     return (<a href={href} target="_blank" rel="noopener noreferrer" aria-label="Made with MouseUI — open mouseui.21st.dev" className="pp-wm group flex items-center gap-2 rounded-full border py-1 pl-1 pr-3 no-underline outline-none backdrop-blur-md transition-[padding,box-shadow] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] hover:pr-2 focus-visible:ring-2">
       <span className="grid h-7 w-7 place-items-center rounded-full transition-transform duration-500 group-hover:rotate-[-8deg]" style={{ background: "linear-gradient(140deg,#3a1f4a,#0d0b16)" }}>
@@ -566,7 +592,7 @@ function fly(rect, tex, onDone) {
         wrapEl.remove();
     };
 }
-export function PaperPlane({ to = "Mouse", onSubmit, sentTitle = "Your letter is in the air", placeholder = "Write anything — a hello, a bug, an idea…", accent = "#e0523f", watermark = true, watermarkHref = "https://mouseui.21st.dev", className, style, }) {
+export function PaperPlane({ to = "Ayush", onSubmit={handleSubmit}, sentTitle = "Your letter is in the air", placeholder = "Write anything — a hello, a bug, an idea…", accent = "#e0523f", watermark = true, watermarkHref = "https://mouseui.21st.dev", className, style, }) {
     const sc2 = "pp" + React.useId().replace(/[^a-zA-Z0-9]/g, "");
     const [phase, setPhase] = React.useState("write");
     const [data, setData] = React.useState({ name: "", email: "", message: "" });
@@ -575,36 +601,66 @@ export function PaperPlane({ to = "Mouse", onSubmit, sentTitle = "Your letter is
     const cardRef = React.useRef(null);
     const stop = React.useRef(null);
     React.useEffect(() => () => stop.current?.(), []);
-    const send = async (e) => {
-        e.preventDefault();
-        if (!data.message.trim()) {
-            setErr("Write a few words first.");
-            setShake((s) => s + 1);
-            return;
-        }
-        if (!/^\S+@\S+\.\S+$/.test(data.email)) {
-            setErr("Add an email so the reply can find you.");
-            setShake((s) => s + 1);
-            return;
-        }
-        setErr("");
-        const card = cardRef.current;
-        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-        Promise.resolve(onSubmit?.(data)).catch(() => { });
-        if (!card || reduced) {
-            setPhase("sent");
-            return;
-        }
-        try {
-            await document.fonts?.load('600 30px "Caveat"');
-        }
-        catch { }
-        const rect = card.getBoundingClientRect();
-        const tex = document.createElement("canvas");
-        drawLetter(tex, rect.width, rect.height, Math.min(2, window.devicePixelRatio || 1), data, to, accent);
-        setPhase("folding");
-        stop.current = fly(rect, tex, () => setPhase("sent"));
-    };
+    
+const send = async (e) => {
+    e.preventDefault();
+
+    if (!data.message.trim()) {
+        setErr("Write a few words first.");
+        setShake((s) => s + 1);
+        return;
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(data.email)) {
+        setErr("Add an email so the reply can find you.");
+        setShake((s) => s + 1);
+        return;
+    }
+
+    setErr("");
+
+    // Send email and wait for backend response
+    try {
+        await onSubmit?.(data);
+    } catch (error) {
+        console.error("Submission failed:", error);
+        setErr("Unable to send your message. Please try again.");
+        setShake((s) => s + 1);
+        return;
+    }
+
+    // Only animate after successful API response
+    const card = cardRef.current;
+    const reduced = window.matchMedia?.(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!card || reduced) {
+        setPhase("sent");
+        return;
+    }
+
+    try {
+        await document.fonts?.load('600 30px "Caveat"');
+    } catch {}
+
+    const rect = card.getBoundingClientRect();
+    const tex = document.createElement("canvas");
+
+    drawLetter(
+        tex,
+        rect.width,
+        rect.height,
+        Math.min(2, window.devicePixelRatio || 1),
+        data,
+        to,
+        accent
+    );
+
+    setPhase("folding");
+    stop.current = fly(rect, tex, () => setPhase("sent"));
+};
+
     const reset = () => {
         setData({ name: data.name, email: data.email, message: "" });
         setPhase("write");
