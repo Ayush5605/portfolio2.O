@@ -122,14 +122,49 @@ function ribbonState(p) {
   return { t, rise: easeSine(t) * 0.35 + t * 0.65, spin: -0.85 * Math.PI + t * 2.1 * Math.PI }
 }
 
+
+
 const CSS = [
+  /* Main layout */
   ".hr-root{position:relative;width:100%;isolation:isolate}",
-  ".hr-stage{position:sticky;top:0;width:100%;overflow:hidden}",
-  ".hr-view{position:absolute;inset:0;perspective-origin:50% 50%}",
+  ".hr-stage{position:sticky;top:0;width:100%;overflow:hidden;isolation:isolate}",
+
+  /* Background layer */
+  ".hr-backdrop{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background-image:radial-gradient(rgba(23,20,18,.10) 1px,transparent 1px);background-size:24px 24px}",
+
+  /* Main background typography */
+  ".hr-backdrop-title{position:absolute;top:17%;left:50%;transform:translateX(-50%);width:100%;text-align:center;font-family:Inter,Arial,sans-serif;font-size:clamp(48px,10vw,145px);font-weight:900;letter-spacing:-.075em;white-space:nowrap;color:#171412;opacity:.055}",
+
+  ".hr-backdrop-subtitle{position:absolute;top:29%;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:6px;color:#171412;opacity:.48;white-space:nowrap}",
+
+  /* Technology labels */
+  ".hr-tech{position:absolute;display:flex;gap:10px;flex-wrap:wrap;max-width:220px}",
+  ".hr-tech span{border:1px solid rgba(23,20,18,.16);border-radius:30px;padding:8px 13px;font-size:10px;letter-spacing:2px;color:#171412;opacity:.55}",
+  ".hr-tech-left{left:5%;top:43%}",
+  ".hr-tech-right{right:5%;top:48%;justify-content:flex-end}",
+
+  /* Bottom caption */
+  ".hr-backdrop-caption{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:5px;color:#171412;opacity:.42;white-space:nowrap}",
+
+  /* 3D Helix layer - preserve 3D rendering */
+  ".hr-view{position:absolute;inset:0;perspective-origin:50% 50%;z-index:1}",
   ".hr-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}",
   ".hr-screw,.hr-group{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}",
   ".hr-slice{position:absolute;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;backface-visibility:hidden}",
+
+  /* Responsive */
+  "@media(max-width:600px){",
+  ".hr-backdrop-title{font-size:13vw}",
+  ".hr-backdrop-subtitle{font-size:8px;letter-spacing:3px;top:27%}",
+  ".hr-tech{max-width:125px;gap:6px}",
+  ".hr-tech span{font-size:8px;padding:6px 9px}",
+  ".hr-tech-left{left:3%;top:43%}",
+  ".hr-tech-right{right:3%;top:48%}",
+  ".hr-backdrop-caption{font-size:8px;letter-spacing:3px}",
+  "}"
 ].join("\n")
+
+
 
 export default function HelixRibbon({
   cards = TECH_CARDS,
@@ -286,8 +321,42 @@ export default function HelixRibbon({
       aria-label="Technology ribbon: AI, Spring Boot and MERN"
     >
       <style>{CSS}</style>
-      <div ref={stageRef} className="hr-stage" style={{ height, background }}>
-        <div ref={viewRef} className="hr-view">
+     
+<div ref={stageRef} className="hr-stage" style={{ height, background }}>
+
+  {/* Background content */}
+  <div className="hr-backdrop" aria-hidden="true">
+
+    <div className="hr-backdrop-title">
+      ENGINEERING IDEAS
+    </div>
+
+    <div className="hr-backdrop-subtitle">
+      CREATIVITY MEETS TECHNOLOGY
+    </div>
+
+    <div className="hr-tech hr-tech-left">
+      <span>JAVA</span>
+      <span>SPRING BOOT</span>
+      <span>MICROSERVICES</span>
+    </div>
+
+    <div className="hr-tech hr-tech-right">
+      <span>REACT</span>
+      <span>NODE.JS</span>
+      <span>PYTHON</span>
+      <span>AI / ML</span>
+    </div>
+
+    <div className="hr-backdrop-caption">
+      DESIGN · DEVELOP · DEPLOY
+    </div>
+
+  </div>
+
+  {/* Existing 3D Helix */}
+  <div ref={viewRef} className="hr-view">
+
           <div className="hr-scene">
             <div ref={groupRef} className="hr-group" aria-hidden="true" style={{ visibility: "hidden" }}>
               <div ref={screwRef} className="hr-screw">
