@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: mail
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ayushauti5605@gmail.com
+    password: fqmr yvbo gycd puqt
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
