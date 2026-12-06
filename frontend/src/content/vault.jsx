@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react"
 import GlassFolder from "../components/ui/glass-folder-cards.tsx"
-import hackathonWinner from "../assets/certificates/hackathon-winner.png"
-import aiMl from "../assets/certificates/ai-ml.png"
+import hackathonWinner from "../assets/certificates/Hackseries_winner.jpg"
+import aiMl from "../assets/certificates/aiml.png"
 import mern from "../assets/certificates/mern.png"
 
 const INK_ORANGE = {
