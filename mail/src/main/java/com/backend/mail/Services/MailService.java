@@ -16,17 +16,18 @@ public class MailService {
 
     private final RestClient restClient;
 
-    @Value("${app.resend.from}")
-    private String sender;
-
-    @Value("${app.resend.receiver}")
-    private String receiver;
+    private final String sender;
+    private final String receiver;
 
     public MailService(
-            RestClient.Builder builder,
-            @Value("${app.resend.api-key}") String apiKey
+            @Value("${app.resend.api-key}") String apiKey,
+            @Value("${app.resend.from}") String sender,
+            @Value("${app.resend.receiver}") String receiver
     ) {
-        this.restClient = builder
+        this.sender = sender;
+        this.receiver = receiver;
+
+        this.restClient = RestClient.builder()
                 .baseUrl("https://api.resend.com")
                 .defaultHeader("Authorization", "Bearer " + apiKey)
                 .defaultHeader(
@@ -46,12 +47,12 @@ public class MailService {
                 "text", details.getMsgBody()
         );
 
-        Map response = restClient.post()
+        restClient.post()
                 .uri("/emails")
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(requestBody)
                 .retrieve()
-                .body(Map.class);
+                .toBodilessEntity();
 
         return "Mail Sent Successfully";
     }
