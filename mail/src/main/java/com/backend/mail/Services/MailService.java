@@ -1,54 +1,58 @@
-package com.backend.mail.Services;
 
+package com.backend.mail.Services;
 
 import com.backend.mail.Entity.EmailDetails;
 
-
-
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+
+import java.util.List;
+import java.util.Map;
 
 @Service
 public class MailService {
 
-    @Autowired
-    private JavaMailSender javaMailSender;
+    private final RestClient restClient;
 
-
-    @Value("${spring.mail.username}")
+    @Value("${app.resend.from}")
     private String sender;
 
-    @Value("${app.mail.receiver}")
+    @Value("${app.resend.receiver}")
     private String receiver;
 
+    public MailService(
+            RestClient.Builder builder,
+            @Value("${app.resend.api-key}") String apiKey
+    ) {
+        this.restClient = builder
+                .baseUrl("https://api.resend.com")
+                .defaultHeader("Authorization", "Bearer " + apiKey)
+                .defaultHeader(
+                        "Content-Type",
+                        MediaType.APPLICATION_JSON_VALUE
+                )
+                .build();
+    }
 
-    public String sendSimpleMail(EmailDetails details){
-        try{
-            SimpleMailMessage mailMessage = new SimpleMailMessage();
+    public String sendSimpleMail(EmailDetails details) {
 
-            mailMessage.setFrom(sender);
-            mailMessage.setTo(receiver);
-            mailMessage.setReplyTo(details.getRecipient());
-            mailMessage.setSubject(details.getSubject());
-            mailMessage.setText(details.getMsgBody());
+        Map<String, Object> requestBody = Map.of(
+                "from", sender,
+                "to", List.of(receiver),
+                "reply_to", details.getRecipient(),
+                "subject", details.getSubject(),
+                "text", details.getMsgBody()
+        );
 
-            javaMailSender.send(mailMessage);
+        Map response = restClient.post()
+                .uri("/emails")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(requestBody)
+                .retrieve()
+                .body(Map.class);
 
-
-
-            return "Mail Sent Successfully";
-
-        }catch (Exception e){
-
-                e.printStackTrace();
-                throw new RuntimeException("Error while sending mail", e);
-
-        }
+        return "Mail Sent Successfully";
     }
 }
-
-
-

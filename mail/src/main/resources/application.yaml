@@ -3,20 +3,10 @@ spring:
   application:
     name: mail
 
-  mail:
-    host: smtp.gmail.com
-    port: 587
-    username: ${MAIL_USERNAME}
-    password: ${MAIL_PASSWORD}
-    properties:
-      mail:
-        smtp:
-          auth: true
-          starttls:
-            enable: true
-
 app:
-  mail:
+  resend:
+    api-key: ${RESEND_API_KEY}
+    from: ${RESEND_FROM:onboarding@resend.dev}
     receiver: ${MAIL_RECEIVER}
 
 server:
