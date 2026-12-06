@@ -10,12 +10,15 @@ function MouseLogo({ size = 18 }) {
       {MOUSE_PX.flatMap((row, y) => row.split("").map((c, x) => (c === "." ? null : <rect key={x + "-" + y} x={x} y={y} width="1.02" height="1.02" fill={MOUSE_COL[+c]}/>)))}
     </svg>);
 }
+`${import.meta.env.VITE_API_URL}/send`
+
 
 
 const handleSubmit = async (data) => {
   try {
     const response = await axios.post(
-      "http://localhost:8080/send",
+      `${import.meta.env.VITE_API_URL}/send`
+,
       {
         recipient: data.email,
         subject: `Portfolio Contact: ${data.name}`,

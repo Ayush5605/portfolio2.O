@@ -5,7 +5,7 @@ import { PaperPlane } from "../components/paperplane.jsx";
 const EMAIL = "ayushauti5605@gmail.com";
 
 // Backend API URL
-const API_URL = "http://localhost:8080/send";
+const API_URL = `${import.meta.env.VITE_API_URL}/send`;
 
 const navLinks = [
     { label: "Home", href: "#top" },
