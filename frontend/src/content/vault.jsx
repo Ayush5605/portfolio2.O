@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react"
 import GlassFolder from "../components/ui/glass-folder-cards.tsx"
-
+import hackathonWinner from "../assets/certificates/Hackseries_winner.jpg"
+import aiMl from "../assets/certificates/aiml.png"
+import mern from "../assets/certificates/mern.png"
 
 const INK_ORANGE = {
   style: "marble",
@@ -69,21 +71,21 @@ const CERT_DETAILS = {
     title: "Hackathon Winner",
     issuer: "Issuer name",
     date: "2025",
-    file:"../assets/certificates/Hackseries_winner.jpg",
-    verify: "", // optional link to verify the certificate
+    file: hackathonWinner,
+    verify: "",
   },
   "ai-ml": {
     title: "AI/ML",
     issuer: "Issuer name",
     date: "2025",
-    file:"../assets/certificates/aiml.png",
+    file: aiMl,
     verify: "",
   },
   mern: {
     title: "MERN",
     issuer: "Issuer name",
     date: "2026",
-    file:"../assets/certificates/mern.png",
+    file: mern,
     verify: "",
   },
 }
