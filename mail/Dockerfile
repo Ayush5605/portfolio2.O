@@ -1,5 +1,5 @@
 
-# Stage 1: Build Spring Boot application
+# Stage 1: Build the application
 FROM maven:3.9-eclipse-temurin-22 AS build
 
 WORKDIR /app
@@ -7,9 +7,10 @@ WORKDIR /app
 COPY . .
 
 RUN chmod +x mvnw
+
 RUN ./mvnw clean package -DskipTests
 
-# Stage 2: Run application
+# Stage 2: Run the application
 FROM eclipse-temurin:22-jre
 
 WORKDIR /app
