@@ -8,7 +8,7 @@ const EMAIL = "ayushauti5605@gmail.com";
 const API_URL = "http://localhost:8080/send";
 
 const navLinks = [
-    { label: "Home", href: "#home" },
+    { label: "Home", href: "#top" },
     { label: "About", href: "#about" },
     { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
@@ -100,6 +100,7 @@ ${data.message}`,
 
 export default function Footer() {
     return (
+        <section id="contact">
         <footer
             id="contact"
             className="overflow-hidden border-t border-[#16130f]/15 bg-[#f7f6f2] text-[#16130f]"
@@ -266,5 +267,6 @@ export default function Footer() {
                 <span className="text-[#ff4527]">Ayush</span> Auti
             </p>
         </footer>
+        </section>
     );
 }

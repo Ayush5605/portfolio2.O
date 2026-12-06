@@ -968,7 +968,7 @@ const portraitX = useTransform(depthX, value => value * MOTION.depth.portrait);
         spotOpenRef.current = false;
         animate(spotRadius, 0, { duration: 0.45, ease: EASE });
     };
-    return (<section ref={sectionRef} id='top' aria-label={`${NAME.first} ${NAME.last}`} className={cn('ea-hero bg-ea-page text-ea-ink font-ea-sans relative', cursorActive && 'ea-has-cursor')} onPointerMove={handlePointerMove} onPointerLeave={handlePointerLeave}>
+    return (<section ref={sectionRef} id='top ' aria-label={`${NAME.first} ${NAME.last}`} className={cn('ea-hero bg-ea-page text-ea-ink font-ea-sans relative', cursorActive && 'ea-has-cursor')} onPointerMove={handlePointerMove} onPointerLeave={handlePointerLeave}>
       <AuthorInkFilters />
       {cursorActive && <InkCursor />}
       {!prefersReduced && <InkSplash onOpen={handleSplashOpen}/>}
@@ -2505,19 +2505,19 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 const Ayush = ({
   brand = { name: 'AA', href: '#top' },
   navLinks = { left: [{ label: 'Home', href: '#top' }, { label: 'About', href: '#about' }], right: [{ label: 'Projects', href: '#projects' }, { label: 'Contact', href: '#contact' }] },
-  navCta = { label: 'Get in touch', href: 'mailto:ayushauti5605@gmail.com' },
+  navCta = { label: 'Get in touch', href: '#contact' },
   navStatus = { label: 'COMPUTER ENGINEERING', detail: 'PUNE · INDIA' },
   name = { first: 'AYUSH', last: 'AUTI' },
   portrait = { src: ayushPortrait, alt: 'Portrait of Ayush Auti', width: 766, height: 955 },
   intro = {
     roles: ['Computer Engineering Student', 'Full-Stack Developer', 'Applied AI/ML'],
     headline: ['Building scalable apps', 'and intelligent systems.'],
-    description: 'Computer Engineering student at Dr. D. Y. Patil Institute of Technology, Pimpri (GPA: 8.65/10), specializing in Full-Stack Development and Applied AI/ML. Full-Stack Developer Intern at XenoTech Solutions, where I worked on a MERN-based School ERP system, student and attendance management, fee administration, and role-based access control. I enjoy turning complex problems into production-ready software and useful user experiences.'
+    description: 'Computer Engineering student at Dr. D. Y. Patil Institute of Technology, Pimpri (GPA: 8.65/10).'
   },
   books = [
-    { label: 'Featured Project · 01', title: 'Gym Vision', coverLines: ['GYM', 'VISION'], topics: ['Python', 'OpenCV', 'MediaPipe'], art: 'sunrise', colors: { cover: '#e7c8a7', type: '#30251f', spine: '#bd9271' }, chapter: 'Project overview', chapterTitle: 'Real-time AI fitness coach', text: 'Built a real-time AI fitness coach using MediaPipe pose estimation to detect 5 exercises through a webcam, achieving 100ms latency and 95% form-detection accuracy. Its modular pipeline handles pose extraction, joint-angle analysis, exercise detection, repetition tracking and form analysis, with real-time text and audio coaching. Session data is stored in SQLite; deployed through Streamlit with a Netlify landing page.' },
-    { label: 'Featured Project · 02', title: 'FraudShield', coverLines: ['FRAUD', 'SHIELD'], topics: ['Spring Boot', 'Kafka', 'Redis'], art: 'lamp', colors: { cover: '#c7d4c8', type: '#26352d', spine: '#8fa796' }, chapter: 'Project overview', chapterTitle: 'Event-driven banking platform', text: 'Designed an event-driven banking platform with 6 Spring Boot microservices: API Gateway, Account, Transaction, Payment, Fraud Detection and Notification. Apache Kafka streams transaction events for asynchronous fraud detection and user alerts. The SAGA pattern with compensating actions maintains distributed transaction consistency, while Redis caching reduces database load. Docker Compose supports one-command deployment.' },
-    { label: 'Featured Project · 03', title: 'AI Resume Builder', coverLines: ['AI RESUME', 'BUILDER'], topics: ['React', 'Redux Toolkit', 'Gemini API'], art: 'path', colors: { cover: '#d5cbe4', type: '#332b42', spine: '#a99abb' }, chapter: 'Project overview', chapterTitle: 'Full-stack resume creation', text: 'Developed a full-stack resume builder with JWT authentication, multiple templates and public resume sharing through shareable links. Integrated Google Gemini API to generate professional summaries and improve work-experience descriptions. Built REST APIs for resume CRUD operations and ImageKit uploads, with a React + Vite frontend using Redux Toolkit. Deployed on Vercel, Render and MongoDB Atlas.' }
+    { label: 'Featured Project · 01', title: 'Gym Vision', coverLines: ['GYM', 'VISION'], topics: ['Python', 'OpenCV', 'MediaPipe'], art: 'sunrise', colors: { cover: '#e7c8a7', type: '#30251f', spine: '#bd9271' }, chapter: 'Project overview', chapterTitle: 'Real-time AI fitness coach', text: 'Built a real-time AI fitness coach using MediaPipe pose estimation to detect 5 exercises through a webcam. '},
+    { label: 'Featured Project · 02', title: 'FraudShield', coverLines: ['FRAUD', 'SHIELD'], topics: ['Spring Boot', 'Kafka', 'Redis'], art: 'lamp', colors: { cover: '#c7d4c8', type: '#26352d', spine: '#8fa796' }, chapter: 'Project overview', chapterTitle: 'Event-driven banking platform', text: 'Designed an event-driven banking platform with 6 Spring Boot microservices:'},
+    { label: 'Featured Project · 03', title: 'AI Resume Builder', coverLines: ['AI RESUME', 'BUILDER'], topics: ['React', 'Redux Toolkit', 'Gemini API'], art: 'path', colors: { cover: '#d5cbe4', type: '#332b42', spine: '#a99abb' }, chapter: 'Project overview', chapterTitle: 'Full-stack resume creation', text: 'Developed a full-stack resume builder with JWT authentication, multiple templates and public resume sharing through shareable links.' }
   ],
   bookCard = { href: '#projects', open: 'Open', close: 'Close and show the next project', folio: '01' },
   letter = { eyebrow: 'A NOTE TO TOMORROW', greeting: 'Dear tomorrow,', stamp: 'KEEP BUILDING', postmark: 'PUNE', seal: 'AA', sealing: 'Sealed with intention', counter: 'Note', messages: ['Keep asking better questions, stay curious, and turn what you learn into something useful.', 'Build with patience, learn from every challenge, and make technology feel a little more human.', 'The next idea starts with the courage to try. Keep moving forward.'] },

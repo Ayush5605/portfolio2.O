@@ -7,6 +7,8 @@ import Demo from './hero/Ayush.jsx'
 import HelixRibbon from './components/ribbon.jsx'
 import PortfolioFolders from './content/vault.jsx'
 import Footer from './footer/footer.jsx'
+import ExperienceFolder from './content/Experience.jsx'
+
 
 
 function App() {
@@ -17,6 +19,8 @@ function App() {
     <Demo/>
     <HelixRibbon/>
     <PortfolioFolders/>
+    <ExperienceFolder/>
+    
     <Footer/>
     
      
