@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react"
 import GlassFolder from "../components/ui/glass-folder-cards.tsx"
+import hackathonWinner from "../assets/certificates/hackathon-winner.png"
+import aiMl from "../assets/certificates/ai-ml.png"
+import mern from "../assets/certificates/mern.png"
 
 const INK_ORANGE = {
   style: "marble",
@@ -26,20 +29,19 @@ const PROJECTS = [
 ]
 
 const CERTIFICATES = [
-  { name: "Hackathon Winner", meta: "Issuer · 2025", art: PEACH, href: "#certificates" },
-  { name: "AI/ML", meta: "Issuer · 2025", href: "#certificates" },
-  { name: "MERN", meta: "Issuer · 2026", art: INK_ORANGE, href: "#certificates" },
+  { name: "Hackathon Winner", meta: "Issuer · 2025", art: PEACH, href: "#hackathon-winner" },
+  { name: "AI/ML", meta: "Issuer · 2025", href: "#ai-ml" },
+  { name: "MERN", meta: "Issuer · 2026", art: INK_ORANGE, href: "#mern" },
 ]
 
-// Fill in your real details. The key must match the id in the href above.
-
+// Project details. The key must match the id in the href above.
 const DETAILS = {
   "gym-vision": {
     title: "Gym Vision",
     stack: ["Python", "OpenCV", "MediaPipe", "Streamlit", "SQLite"],
     description:
       "A real-time AI fitness coach that uses your webcam and MediaPipe pose estimation to detect 5 exercises, with about 100ms latency and 95% form-detection accuracy. It tracks reps, analyses joint angles to check your form, and gives live text and audio feedback. Built as a modular pipeline with a service-oriented backend, SQLite for session storage, and a Streamlit app with a Netlify landing page.",
-    github: "https://github.com/Ayush5605/AI-REALTIME-GYM-TRAINER",                         // add your repo link if it's public
+    github: "https://github.com/Ayush5605/AI-REALTIME-GYM-TRAINER",
     live: "https://spectacular-elf-fd9871.netlify.app/",
     header: "linear-gradient(135deg,#171412,#7a2414 55%,#ff4829)",
   },
@@ -63,7 +65,33 @@ const DETAILS = {
   },
 }
 
-function ProjectModal({ project, onClose }) {
+// Certificate details. Put the image or PDF files in the /public/certificates folder.
+const CERT_DETAILS = {
+  "hackathon-winner": {
+    title: "Hackathon Winner",
+    issuer: "Issuer name",
+    date: "2025",
+    file: hackathonWinner,
+    verify: "", // optional link to verify the certificate
+  },
+  "ai-ml": {
+    title: "AI/ML",
+    issuer: "Issuer name",
+    date: "2025",
+    file: aiMl,
+    verify: "",
+  },
+  mern: {
+    title: "MERN",
+    issuer: "Issuer name",
+    date: "2026",
+    file: mern,
+    verify: "",
+  },
+}
+
+// Shared lock: closes on Escape and stops the page behind from scrolling
+function useModalBehaviour(onClose) {
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose()
     document.addEventListener("keydown", onKey)
@@ -74,11 +102,21 @@ function ProjectModal({ project, onClose }) {
       document.body.style.overflow = prev
     }
   }, [onClose])
+}
+
+const BACKDROP = {
+  background: "rgba(23,20,18,0.45)",
+  backdropFilter: "blur(14px)",
+  WebkitBackdropFilter: "blur(14px)",
+}
+
+function ProjectModal({ project, onClose }) {
+  useModalBehaviour(onClose)
 
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-      style={{ background: "rgba(23,20,18,0.45)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}
+      style={BACKDROP}
       onClick={onClose}
     >
       <div
@@ -141,14 +179,83 @@ function ProjectModal({ project, onClose }) {
   )
 }
 
+function CertificateModal({ cert, onClose }) {
+  useModalBehaviour(onClose)
+
+  const isPdf = cert.file.toLowerCase().endsWith(".pdf")
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+      style={BACKDROP}
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={cert.title}
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-3xl overflow-hidden rounded-3xl shadow-2xl"
+        style={{ background: "#f6f4f0", color: "#171412" }}
+      >
+        <button
+          onClick={onClose}
+          aria-label="Close certificate"
+          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full text-lg"
+          style={{ background: "rgba(255,255,255,0.9)", color: "#171412" }}
+        >
+          ✕
+        </button>
+
+        <div
+          className="flex items-center justify-center p-4 pt-14 sm:p-6 sm:pt-14"
+          style={{ background: "#f8dccb" }}
+        >
+          {isPdf ? (
+            <iframe src={cert.file} title={cert.title} className="h-[60vh] w-full rounded-lg bg-white" />
+          ) : (
+            <img
+              src={cert.file}
+              alt={"Certificate: " + cert.title}
+              className="max-h-[60vh] w-auto max-w-full rounded-lg object-contain shadow-lg"
+            />
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 p-5 sm:px-8">
+          <div>
+            <h3 className="text-lg font-semibold">{cert.title}</h3>
+            <p className="text-sm" style={{ color: "#77716e" }}>
+              {cert.issuer} · {cert.date}
+            </p>
+          </div>
+          <div className="flex gap-3">
+            {cert.verify && (
+              <a href={cert.verify} target="_blank" rel="noopener noreferrer"
+                 className="rounded-full px-5 py-2 text-sm font-medium text-white"
+                 style={{ background: "#ff4829" }}>
+                Verify
+              </a>
+            )}
+            <button onClick={onClose} className="rounded-full px-5 py-2 text-sm font-medium"
+                    style={{ background: "#f8dccb" }}>
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function PortfolioFolders() {
   const [activeId, setActiveId] = useState(null)
 
-  // Open the modal whenever the hash matches a project id
+  // Open a modal whenever the hash matches a project or certificate id
   useEffect(() => {
     const sync = () => {
       const id = window.location.hash.slice(1)
-      setActiveId(DETAILS[id] ? id : null)
+      setActiveId(DETAILS[id] || CERT_DETAILS[id] ? id : null)
     }
     sync()
     window.addEventListener("hashchange", sync)
@@ -188,7 +295,12 @@ export default function PortfolioFolders() {
         Hover to lean · Click to open · Pick a file to jump to it
       </p>
 
-      {activeId && <ProjectModal project={DETAILS[activeId]} onClose={close} />}
+      {activeId && DETAILS[activeId] && (
+        <ProjectModal project={DETAILS[activeId]} onClose={close} />
+      )}
+      {activeId && CERT_DETAILS[activeId] && (
+        <CertificateModal cert={CERT_DETAILS[activeId]} onClose={close} />
+      )}
     </section>
   )
 }
